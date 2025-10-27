@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DAIMONT TRAVEL — туры по Узбекистану и миру</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#0b67b2; /* premium blue */
+      --accent-2:#0a4f8a;
+      --bg:#f7fbff;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.7);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:linear-gradient(180deg,var(--bg),#ffffff);color:#0b1726}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px}
+    nav{display:flex;gap:16px;align-items:center}
+    .lang{display:flex;gap:8px}
+    .lang button{background:transparent;border:none;cursor:pointer;padding:8px;border-radius:8px}
+
+    /* hero */
+    .hero{position:relative;margin-top:12px;border-radius:16px;overflow:hidden}
+    .hero img{width:100%;height:520px;object-fit:cover;display:block}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,30,0.15),rgba(10,20,30,0.45));display:flex;align-items:flex-end}
+    .hero-content{padding:36px;color:white}
+    .hero h1{margin:0;font-size:36px;letter-spacing:0.3px}
+    .hero p{margin:8px 0 16px;color:rgba(255,255,255,0.9)}
+    .btn{background:var(--accent);color:white;padding:12px 18px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+
+    /* sections */
+    section{padding:48px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(11,23,38,0.06);overflow:hidden}
+    .card img{width:100%;height:160px;object-fit:center;border-radius:8px}
+    .card h3{margin:12px 0 6px}
+    .muted{color:var(--muted);font-size:14px}
+    .price{font-weight:700;margin-top:8px}
+
+    /* booking form modal */
+    .modal{position:fixed;inset:0;background:rgba(2,6,23,0.5);display:none;align-items:center;justify-content:center;padding:24px}
+    .modal.open{display:flex}
+    .modal-panel{background:var(--card);width:100%;max-width:680px;border-radius:12px;padding:20px}
+    label{display:block;margin-top:12px;font-size:13px}
+    input,textarea,select{width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #e6eef9}
+
+    /* contacts */
+    .contacts{display:flex;gap:12px;align-items:center}
+    .contact-pill{background:var(--glass);padding:8px 12px;border-radius:999px;display:flex;gap:8px;align-items:center}
+
+    footer{padding:24px 0;border-top:1px solid #eef6ff;margin-top:24px}
+
+    /* responsive */
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero img{height:420px}}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}.hero img{height:300px}.hero h1{font-size:22px}} 
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">DT</div>
+        <div>
+          <div style="font-weight:800">DAIMONT TRAVEL</div>
+          <div style="font-size:13px;color:var(--muted)">Туры по Узбекистану и миру</div>
+        </div>
+      </div>
+      <nav>
+        <div class="contacts">
+          <a class="contact-pill" href="tel:+998935666676">📞 +998 93 566-66-76</a>
+          <a class="contact-pill" href="tel:+998977017153">📞 +998 97 701-71-53</a>
+          <a class="contact-pill" id="waLink" href="#">💬 WhatsApp</a>
+          <a class="contact-pill" href="mailto:DAIMONTTRAVEL@gmail.com">✉️ Email</a>
+        </div>
+        <div class="lang">
+          <button id="lang-ru">RU</button>
+          <button id="lang-en">EN</button>
+          <button id="lang-uz">UZ</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=60" alt="travel">
+        <div class="hero-overlay">
+          <div class="hero-content container">
+            <h1 id="hero-title">DAIMONT TRAVEL — Ваш путь к идеальному отдыху</h1>
+            <p id="hero-sub">Организация туров по Узбекистану и за рубежом. Индивидуальные и групповые программы.</p>
+            <div style="display:flex;gap:12px">
+              <button class="btn" id="bookBtn">Забронировать тур</button>
+              <a class="btn" href="#tours" style="background:transparent;border:1px solid rgba(255,255,255,0.25);">Наши туры</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tours">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+          <h2 id="tours-h">Популярные туры</h2>
+          <div class="muted" id="tours-sub">Туры по Узбекистану и зарубежные направления</div>
+        </div>
+
+        <div class="grid">
+          <!-- Card 1 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1200&q=60" alt="Samarkand">
+            <h3 id="card1-title">Самарканд — 3 дня</h3>
+            <div class="muted" id="card1-desc">Исторические памятники, экскурсии и музеи</div>
+            <div class="price" id="card1-price">от $120</div>
+            <div style="margin-top:12px"><button class="btn" data-tour="Самарканд — 3 дня">Забронировать</button></div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1504893524553-b8553f1c77a2?auto=format&fit=crop&w=1200&q=60" alt="Istanbul">
+            <h3 id="card2-title">Стамбул — 5 дней</h3>
+            <div class="muted" id="card2-desc">Культура, шопинг, гастрономия</div>
+            <div class="price" id="card2-price">от $340</div>
+            <div style="margin-top:12px"><button class="btn" data-tour="Стамбул — 5 дней">Забронировать</button></div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1508898578281-774ac4893a2c?auto=format&fit=crop&w=1200&q=60" alt="Beach">
+            <h3 id="card3-title">Пляжный отдых — 7 дней</h3>
+            <div class="muted" id="card3-desc">Лучшие отели и трансферы</div>
+            <div class="price" id="card3-price">от $560</div>
+            <div style="margin-top:12px"><button class="btn" data-tour="Пляжный отдых — 7 дней">Забронировать</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2 id="contact-h">Контакты</h2>
+        <div class="muted">Свяжитесь с нами удобным способом — ответим быстро</div>
+        <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+          <a class="contact-pill" href="tel:+998935666676">📞 +998 93 566-66-76</a>
+          <a class="contact-pill" href="tel:+998977017153">📞 +998 97 701-71-53</a>
+          <a class="contact-pill" id="waLink2" href="#">💬 WhatsApp</a>
+          <a class="contact-pill" href="mailto:DAIMONTTRAVEL@gmail.com">✉️ DAIMONTTRAVEL@gmail.com</a>
+          <a class="contact-pill" href="https://t.me/DAIMONTTRAVEL" target="_blank">💬 Telegram</a>
+        </div>
+      </section>
+
+      <footer>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+          <div>© <strong>DAIMONT TRAVEL</strong> — все права защищены</div>
+          <div class="muted">Сделано с ❤️ — Контакты: +998935666676</div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Booking modal -->
+  <div class="modal" id="modal">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 id="modal-title">Забронировать тур</h3>
+        <button id="closeModal" style="background:transparent;border:none;font-size:20px;cursor:pointer">✕</button>
+      </div>
+      <p class="muted" id="modal-sub">Заполните форму — мы свяжемся с вами в течение дня</p>
+      <form id="bookingForm">
+        <label>Имя <input name="name" required placeholder="Ваше имя"></label>
+        <label>Email <input name="email" type="email" placeholder="you@example.com"></label>
+        <label>Телефон <input name="phone" required placeholder="+998..."></label>
+        <label>Тур/Комментарий <input name="tour" id="tourField" placeholder="Выбранный тур"></label>
+        <label>Дата прибытия <input name="date" type="date"></label>
+        <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+          <button type="button" class="btn" id="sendMail">Отправить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const phone1 = '+998935666676'
+    const phone2 = '+998977017153'
+    const waNumber = '998935666676'
+    const telegram = 'https://t.me/DAIMONTTRAVEL'
+
+    // set WhatsApp links
+    const waLink = document.getElementById('waLink')
+    const waLink2 = document.getElementById('waLink2')
+    waLink.href = `https://wa.me/${waNumber}?text=${encodeURIComponent('Здравствуйте! Я хочу узнать про туры.')}`
+    waLink2.href = waLink.href
+    document.getElementById('waLink').setAttribute('target','_blank')
+    document.getElementById('waLink2').setAttribute('target','_blank')
+
+    // booking modal
+    const modal = document.getElementById('modal')
+    const bookBtn = document.getElementById('bookBtn')
+    const closeModal = document.getElementById('closeModal')
+    const tourButtons = document.querySelectorAll('.card .btn')
+    const tourField = document.getElementById('tourField')
+    bookBtn.addEventListener('click', ()=>{modal.classList.add('open')})
+    closeModal.addEventListener('click', ()=>{modal.classList.remove('open')})
+    tourButtons.forEach(b=>b.addEventListener('click', (e)=>{const t=e.currentTarget.dataset.tour; tourField.value=t; modal.classList.add('open')}))
+
+    // mailto send (simple, works without backend). For production consider Formspree or Netlify Forms.
+    document.getElementById('sendMail').addEventListener('click', ()=>{
+      const form = document.getElementById('bookingForm')
+      const data = new FormData(form)
+      const name = data.get('name') || ''
+      const email = data.get('email') || ''
+      const phone = data.get('phone') || ''
+      const tour = data.get('tour') || ''
+      const date = data.get('date') || ''
+      const subject = `Заявка с сайта DAIMONT TRAVEL: ${name}`
+      const body = `Имя: ${name}%0AEmail: ${email}%0AТелефон: ${phone}%0AТур: ${tour}%0AДата: ${date}`
+      const mailto = `mailto:DAIMONTTRAVEL@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`
+      window.location.href = mailto
+    })
+
+    // language data
+    const locales = {
+      ru: {
+        heroTitle: 'DAIMONT TRAVEL — Ваш путь к идеальному отдыху',
+        heroSub: 'Организация туров по Узбекистану и за рубежом. Индивидуальные и групповые программы.',
+        tours: 'Популярные туры',
+        toursSub: 'Туры по Узбекистану и зарубежные направления',
+        contact: 'Контакты',
+        modalTitle: 'Забронировать тур',
+        modalSub: 'Заполните форму — мы свяжемся с вами в течение дня',
+      },
+      en: {
+        heroTitle: 'DAIMONT TRAVEL — Your path to a perfect holiday',
+        heroSub: 'We arrange tours in Uzbekistan and abroad. Private and group programs.',
+        tours: 'Popular tours',
+        toursSub: 'Domestic (Uzbekistan) and international tours',
+        contact: 'Contacts',
+        modalTitle: 'Book a tour',
+        modalSub: 'Fill the form and we will contact you within a day',
+      },
+      uz: {
+        heroTitle: 'DAIMONT TRAVEL — Mukammal dam olish yoʻlingiz',
+        heroSub: 'Oʻzbekiston va xorij boʻyicha turlar. Yakka va guruh dasturlari.',
+        tours: 'Mashhur turlar',
+        toursSub: "O'zbekistondagi va xorijdagi yo'nalishlar",
+        contact: 'Aloqa',
+        modalTitle: 'Turni bron qilish',
+        modalSub: 'Formani toʻldiring — biz kun ichida bogʻlanamiz',
+      }
+    }
+
+    function setLocale(code){
+      const L = locales[code]
+      if(!L) return
+      document.getElementById('hero-title').textContent = L.heroTitle
+      document.getElementById('hero-sub').textContent = L.heroSub
+      document.getElementById('tours-h').textContent = L.tours
+      document.getElementById('tours-sub').textContent = L.toursSub
+      document.getElementById('contact-h').textContent = L.contact
+      document.getElementById('modal-title').textContent = L.modalTitle
+      document.getElementById('modal-sub').textContent = L.modalSub
+    }
+    document.getElementById('lang-ru').addEventListener('click', ()=>setLocale('ru'))
+    document.getElementById('lang-en').addEventListener('click', ()=>setLocale('en'))
+    document.getElementById('lang-uz').addEventListener('click', ()=>setLocale('uz'))
+
+    // init default language Russian
+    setLocale('ru')
+  </script>
+</body>
+</html>
